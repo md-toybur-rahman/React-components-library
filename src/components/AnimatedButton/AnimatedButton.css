@@ -1,0 +1,63 @@
+.ds-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 34px;
+    border: none;
+    outline: none;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #0b1120;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    overflow: hidden;
+    transition: transform .3s ease;
+}
+
+.ds-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.ds-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+            #22d3ee,
+            #8b5cf6,
+            #ec4899,
+            #22d3ee);
+    background-size: 300% 300%;
+    animation: borderFlow 3s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.ds-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(34, 211, 238, .30), 0 0 45px rgba(168, 85, 247, .20);
+}
+
+.ds-btn:active {
+    transform: scale(.97);
+}
+
+@keyframes borderFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
